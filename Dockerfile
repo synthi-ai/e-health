@@ -5,7 +5,7 @@ WORKDIR /app
 #RUN apk add --no-cache libc6-compat curl ca-certificates
 
 COPY package.json yarn.lock ./
-RUN yarn config set network-timeout 300000 && \
+RUN yarn config set network-timeout 600000 && \
     yarn config set network-retry 3 && \
     yarn install --frozen-lockfile
 
@@ -26,6 +26,11 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
 COPY --from=builder /app/package.json ./
 COPY --from=builder /app/yarn.lock ./
+
+RUN yarn config set network-timeout 600000 \
+  && yarn install --production --frozen-lockfile \
+  && yarn cache clean
+
 
 RUN yarn install --production --frozen-lockfile && yarn cache clean
 
