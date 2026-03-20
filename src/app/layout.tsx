@@ -1,24 +1,20 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
-import { cn } from '@/lib/utils'
-
-const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Synthi-Ehealth - Building the next generation of human aware healthcare',
-  description: 'Addressing preventable diseases & health disparities from space to earth. Advanced healthcare solutions with cutting-edge technology.',
-  keywords: 'healthcare, space medicine, preventive care, health technology, medical innovation',
+  title: 'Synthi-Ehealth — National Health Digital Backbone | Sovereign. Trusted. Interoperable.',
+  description: 'L\'Infrastructure de Vérité Médicale : souveraineté patient (SSI), confiance cryptographique (Hyperledger Fabric), interopérabilité native (FHIR R4/R5).',
+  keywords: 'NHDB, SANUS, VeriCare, VITALIS, eHealth, SSI, Hyperledger Fabric, FHIR, digital health, blockchain healthcare',
   authors: [{ name: 'Synthi-Ehealth' }],
   openGraph: {
-    title: 'Synthi-Ehealth - Building the next generation of human aware healthcare',
-    description: 'Addressing preventable diseases & health disparities from space to earth.',
+    title: 'Synthi-Ehealth — National Health Digital Backbone',
+    description: 'L\'Infrastructure de Vérité Médicale qui remplace la confiance administrative par la confiance cryptographique.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Synthi-Ehealth - Building the next generation of human aware healthcare',
-    description: 'Addressing preventable diseases & health disparities from space to earth.',
+    title: 'Synthi-Ehealth — National Health Digital Backbone',
+    description: 'Sovereign. Trusted. Interoperable. L\'Infrastructure de Vérité Médicale.',
   },
 }
 
@@ -29,7 +25,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={cn(inter.className, 'bg-blue-950 text-white antialiased')}>
+      <body className="bg-[#060b18] text-white antialiased font-sans">
         {children}
       </body>
     </html>

@@ -1,209 +1,155 @@
-'use client'
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { 
-  Menu, 
-  X, 
-  ChevronDown, 
-  Database, 
-  Brain, 
-  Shield, 
-  Stethoscope, 
-  Rocket, 
-  Heart, 
-  Globe, 
-  FileText,
+import {
+  Menu,
+  X,
+  ChevronDown,
+  Globe,
+  Server,
+  ShieldCheck,
+  HeartPulse,
+  Stethoscope,
+  FlaskConical,
+  Activity,
+  Smartphone,
+  Building2,
   Users,
+  FileText,
   Settings,
   Phone,
-  LucideIcon // Import LucideIcon for type checking
+  BookOpen,
+  LucideIcon,
 } from 'lucide-react';
 
-// Define a type for navigation items to ensure type safety
+interface SubItem {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  description: string;
+}
+
 interface NavItem {
   name: string;
   type: 'dropdown' | 'link';
   href?: string;
-  items?: {
-    name: string;
-    href: string;
-    icon: LucideIcon; // Use LucideIcon type for the icon
-    description: string;
-  }[];
+  items?: SubItem[];
 }
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null); // Explicitly type activeDropdown
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const handleDropdownToggle = (dropdown: string) => { // Explicitly type dropdown
-    setActiveDropdown(activeDropdown === dropdown ? null : dropdown);
-  };
 
   const closeAllDropdowns = () => {
     setActiveDropdown(null);
     setIsMobileMenuOpen(false);
   };
 
-  const navigation: NavItem[] = [ // Apply the NavItem type to navigation
+  const navigation: NavItem[] = [
+    {
+      name: 'Plateforme',
+      type: 'dropdown',
+      items: [
+        { name: 'Vue d\u2019ensemble', href: '/platform', icon: Globe, description: 'Le Mod\u00e8le des 4 Couches' },
+        { name: 'NHDB', href: '/platform#nhdb', icon: Globe, description: 'Programme National \u2014 Vision & Cadre' },
+        { name: 'SANUS', href: '/platform#sanus', icon: Server, description: 'Architecture Op\u00e9rationnelle' },
+        { name: 'VeriCare', href: '/blockchain', icon: ShieldCheck, description: 'Couche de Confiance' },
+        { name: 'VITALIS', href: '/platform#vitalis', icon: HeartPulse, description: '\u00c9cosyst\u00e8me de Services' },
+      ],
+    },
     {
       name: 'Solutions',
       type: 'dropdown',
       items: [
-        {
-          name: 'EHR National System',
-          href: '/ehr-national',
-          icon: Database,
-          description: 'Unified national medical records system'
-        },
-        {
-          name: 'AI Diagnostic Engine',
-          href: '/ai-diagnostics',
-          icon: Brain,
-          description: 'Advanced AI-powered diagnostic solutions'
-        },
-        {
-          name: 'Blockchain Security',
-          href: '/blockchain',
-          icon: Shield,
-          description: 'Secure healthcare data with blockchain'
-        },
-        {
-          name: 'Telemedicine Platform',
-          href: '/telemedicine',
-          icon: Stethoscope,
-          description: 'Remote healthcare delivery system'
-        },
-        {
-          name: 'Space Medicine',
-          href: '/space-medicine',
-          icon: Rocket,
-          description: 'Healthcare solutions for space missions'
-        },
-        {
-          name: 'Preventive Care AI',
-          href: '/preventive-care',
-          icon: Heart,
-          description: 'Proactive health monitoring and prevention'
-        }
-      ]
+        { name: 'Toutes les Solutions', href: '/solutions', icon: Settings, description: 'Solutions par domaine m\u00e9tier' },
+        { name: 'Soins', href: '/solutions/soins', icon: Stethoscope, description: 'Consultations, plans de soins, urgences' },
+        { name: 'Diagnostic', href: '/solutions/diagnostic', icon: FlaskConical, description: 'Laboratoire, pharmacie, imagerie' },
+        { name: 'Sant\u00e9 Publique', href: '/solutions/sante-publique', icon: Activity, description: 'Surveillance, vaccination, recherche' },
+        { name: 'Citoyen', href: '/solutions/citoyen', icon: Smartphone, description: 'Portail patient, t\u00e9l\u00e9m\u00e9decine' },
+      ],
     },
     {
-      name: 'Company',
-      type: 'dropdown',
-      items: [
-        {
-          name: 'About Us',
-          href: '/about',
-          icon: Users,
-          description: 'Learn about our mission and team'
-        },
-        {
-          name: 'Our Mission',
-          href: '#mission',
-          icon: Heart,
-          description: 'Building next-generation healthcare'
-        },
-        {
-          name: 'Technology',
-          href: '#technology',
-          icon: Settings,
-          description: 'Advanced healthcare technology stack'
-        },
-        {
-          name: 'Global Health',
-          href: '/global-health',
-          icon: Globe,
-          description: 'Addressing worldwide health disparities'
-        }
-      ]
+      name: 'Qui nous servons',
+      type: 'link',
+      href: '/who-we-serve',
     },
     {
-      name: 'Resources',
+      name: 'Entreprise',
       type: 'dropdown',
       items: [
-        {
-          name: 'Documentation',
-          href: '/docs',
-          icon: FileText,
-          description: 'Technical documentation and guides'
-        },
-        {
-          name: 'Research Papers',
-          href: '/research',
-          icon: Brain,
-          description: 'Latest healthcare research and findings'
-        },
-        {
-          name: 'API Reference',
-          href: '/api',
-          icon: Settings,
-          description: 'Developer API documentation'
-        },
-        {
-          name: 'Support Center',
-          href: '/support',
-          icon: Users,
-          description: '24/7 technical support and help'
-        }
-      ]
+        { name: '\u00c0 propos', href: '/about', icon: Building2, description: 'Notre mission et notre vision' },
+        { name: 'EHR National', href: '/ehr-national', icon: FileText, description: 'Dossier de Sant\u00e9 \u00c9lectronique' },
+        { name: 'Blockchain', href: '/blockchain', icon: ShieldCheck, description: 'Infrastructure de confiance' },
+        { name: '\u00c9quipe', href: '/about#team', icon: Users, description: 'Les experts derri\u00e8re NHDB' },
+      ],
     },
-    { name: 'Contact', href: '/contact', type: 'link' }
+    {
+      name: 'Ressources',
+      type: 'dropdown',
+      items: [
+        { name: 'Documentation', href: '/resources', icon: BookOpen, description: 'Guides techniques et API' },
+        { name: 'Livre Blanc', href: '/resources#whitepaper', icon: FileText, description: 'Architecture d\u00e9taill\u00e9e NHDB' },
+        { name: 'API Reference', href: '/resources#api', icon: Settings, description: 'Documentation d\u00e9veloppeur' },
+        { name: 'Support', href: '/resources#support', icon: Users, description: 'Assistance technique 24/7' },
+      ],
+    },
   ];
 
   return (
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-blue-950/80 backdrop-blur-md border-b border-blue-800/20 shadow-lg'
+          ? 'bg-[#060b18]/90 backdrop-blur-md border-b border-white/[0.06]'
           : 'bg-transparent'
       }`}
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link 
-            href="/" 
-            className="text-2xl font-bold gradient-text hover:scale-105 transition-transform duration-300"
+          <Link
+            href="/"
+            className="text-xl font-bold text-gradient hover:opacity-80 transition-opacity"
             onClick={closeAllDropdowns}
           >
             Synthi-Ehealth
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center gap-1">
             {navigation.map((item) => (
               <div key={item.name} className="relative">
                 {item.type === 'dropdown' ? (
                   <div className="relative">
                     <button
-                      className="flex items-center space-x-1 text-blue-200 hover:text-blue-400 transition-colors duration-200 group"
-                      onClick={() => handleDropdownToggle(item.name)}
+                      className="flex items-center gap-1 text-blue-200/70 hover:text-white transition-colors text-sm px-3 py-2 rounded-lg hover:bg-white/[0.04]"
+                      onClick={() =>
+                        setActiveDropdown(
+                          activeDropdown === item.name ? null : item.name
+                        )
+                      }
                       onMouseEnter={() => setActiveDropdown(item.name)}
                     >
                       <span>{item.name}</span>
-                      <ChevronDown 
-                        className={`w-4 h-4 transition-transform duration-200 ${
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
                           activeDropdown === item.name ? 'rotate-180' : ''
                         }`}
                       />
                     </button>
 
-                    {/* Dropdown Menu */}
-                    {activeDropdown === item.name && item.items && ( // Add check for item.items
-                      <div 
-                        className="absolute top-full left-0 mt-2 w-80 bg-blue-950/95 backdrop-blur-md border border-blue-800/30 rounded-xl shadow-2xl overflow-hidden"
+                    {activeDropdown === item.name && item.items && (
+                      <div
+                        className="absolute top-full left-0 mt-2 w-80 bg-[#0a1628]/95 backdrop-blur-md border border-white/[0.08] rounded-xl shadow-2xl overflow-hidden"
                         onMouseLeave={() => setActiveDropdown(null)}
                       >
                         <div className="p-2">
@@ -211,17 +157,17 @@ const Header = () => {
                             <Link
                               key={index}
                               href={subItem.href}
-                              className="group flex items-start space-x-3 p-3 rounded-lg hover:bg-blue-900/50 transition-all duration-200"
+                              className="group flex items-start gap-3 p-3 rounded-lg hover:bg-white/[0.04] transition-colors"
                               onClick={closeAllDropdowns}
                             >
-                              <div className="w-10 h-10 bg-blue-600/20 rounded-lg flex items-center justify-center group-hover:bg-blue-600/30 transition-colors duration-200">
-                                <subItem.icon className="w-5 h-5 text-blue-400" />
+                              <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-500/20 transition-colors">
+                                <subItem.icon className="w-4 h-4 text-cyan-400" />
                               </div>
-                              <div className="flex-1">
-                                <h4 className="font-semibold text-white group-hover:text-blue-300 transition-colors duration-200">
+                              <div>
+                                <h4 className="text-sm font-medium text-white group-hover:text-cyan-300 transition-colors">
                                   {subItem.name}
                                 </h4>
-                                <p className="text-blue-300 text-sm group-hover:text-blue-200 transition-colors duration-200">
+                                <p className="text-xs text-blue-200/40 mt-0.5">
                                   {subItem.description}
                                 </p>
                               </div>
@@ -233,8 +179,8 @@ const Header = () => {
                   </div>
                 ) : (
                   <Link
-                    href={item.href || '#'} 
-                    className="text-blue-200 hover:text-blue-400 transition-colors duration-200"
+                    href={item.href || '#'}
+                    className="text-blue-200/70 hover:text-white transition-colors text-sm px-3 py-2 rounded-lg hover:bg-white/[0.04]"
                     onClick={closeAllDropdowns}
                   >
                     {item.name}
@@ -242,73 +188,83 @@ const Header = () => {
                 )}
               </div>
             ))}
-            
-            {/* CTA Button */}
-            <button className="bg-gradient-to-r from-blue-600 to-cyan-400 text-white px-6 py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-cyan-500 shadow-lg hover:shadow-blue-500/25 transition-all duration-300 hover:scale-105 flex items-center space-x-2">
-              <Phone className="w-4 h-4" />
-              <span>Get Started</span>
-            </button>
+
+            <div className="flex items-center gap-3 ml-4">
+              <Link href="/resources" className="pill-btn pill-btn-secondary text-sm !px-4 !py-2">
+                Documentation
+              </Link>
+              <Link href="/contact" className="pill-btn pill-btn-primary text-sm !px-5 !py-2.5">
+                <Phone className="w-3.5 h-3.5" />
+                <span>Demander une D\u00e9mo</span>
+              </Link>
+            </div>
           </nav>
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden text-white p-2 hover:bg-blue-800/30 rounded-lg transition-colors duration-200"
+            className="lg:hidden text-white p-2 hover:bg-white/[0.06] rounded-lg transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden mt-4 pb-4 border-t border-blue-800/20">
-            <nav className="flex flex-col space-y-2 pt-4">
+          <div className="lg:hidden mt-4 pb-4 border-t border-white/[0.06] max-h-[80vh] overflow-y-auto">
+            <nav className="flex flex-col gap-1 pt-4">
               {navigation.map((item) => (
                 <div key={item.name}>
                   {item.type === 'dropdown' ? (
                     <div>
                       <button
-                        className="flex items-center justify-between w-full text-blue-200 hover:text-blue-400 transition-colors duration-200 p-3 rounded-lg hover:bg-blue-900/30"
-                        onClick={() => handleDropdownToggle(`mobile-${item.name}`)}
+                        className="flex items-center justify-between w-full text-blue-200/70 hover:text-white transition-colors p-3 rounded-lg hover:bg-white/[0.04]"
+                        onClick={() =>
+                          setActiveDropdown(
+                            activeDropdown === `mobile-${item.name}`
+                              ? null
+                              : `mobile-${item.name}`
+                          )
+                        }
                       >
-                        <span className="font-medium">{item.name}</span>
-                        <ChevronDown 
+                        <span className="text-sm font-medium">{item.name}</span>
+                        <ChevronDown
                           className={`w-4 h-4 transition-transform duration-200 ${
-                            activeDropdown === `mobile-${item.name}` ? 'rotate-180' : ''
+                            activeDropdown === `mobile-${item.name}`
+                              ? 'rotate-180'
+                              : ''
                           }`}
                         />
                       </button>
 
-                      {/* Mobile Dropdown Items */}
-                      {activeDropdown === `mobile-${item.name}` && item.items && ( // Add check for item.items
-                        <div className="ml-4 mt-2 space-y-1">
-                          {item.items.map((subItem, index) => (
-                            <Link
-                              key={index}
-                              href={subItem.href}
-                              className="flex items-center space-x-3 p-3 rounded-lg hover:bg-blue-900/30 transition-all duration-200"
-                              onClick={closeAllDropdowns}
-                            >
-                              <div className="w-8 h-8 bg-blue-600/20 rounded-lg flex items-center justify-center">
-                                <subItem.icon className="w-4 h-4 text-blue-400" />
-                              </div>
-                              <div>
-                                <h4 className="font-medium text-blue-200 text-sm">
-                                  {subItem.name}
-                                </h4>
-                                <p className="text-blue-400 text-xs">
-                                  {subItem.description}
-                                </p>
-                              </div>
-                            </Link>
-                          ))}
-                        </div>
-                      )}
+                      {activeDropdown === `mobile-${item.name}` &&
+                        item.items && (
+                          <div className="ml-4 mt-1 space-y-1">
+                            {item.items.map((subItem, index) => (
+                              <Link
+                                key={index}
+                                href={subItem.href}
+                                className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-white/[0.04] transition-colors"
+                                onClick={closeAllDropdowns}
+                              >
+                                <subItem.icon className="w-4 h-4 text-cyan-400" />
+                                <div>
+                                  <span className="text-sm text-blue-200/70 block">
+                                    {subItem.name}
+                                  </span>
+                                  <span className="text-xs text-blue-200/30">
+                                    {subItem.description}
+                                  </span>
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                     </div>
                   ) : (
                     <Link
-                      href={item.href || '#'} 
-                      className="block text-blue-200 hover:text-blue-400 transition-colors duration-200 p-3 rounded-lg hover:bg-blue-900/30"
+                      href={item.href || '#'}
+                      className="block text-blue-200/70 hover:text-white transition-colors p-3 rounded-lg hover:bg-white/[0.04] text-sm"
                       onClick={closeAllDropdowns}
                     >
                       {item.name}
@@ -316,20 +272,23 @@ const Header = () => {
                   )}
                 </div>
               ))}
-              
-              {/* Mobile CTA Button */}
-              <button className="mt-4 w-full bg-gradient-to-r from-blue-600 to-cyan-400 text-white px-6 py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-cyan-500 shadow-lg hover:shadow-blue-500/25 transition-all duration-300 flex items-center justify-center space-x-2">
-                <Phone className="w-4 h-4" />
-                <span>Get Started</span>
-              </button>
+
+              <div className="flex flex-col gap-2 mt-3 pt-3 border-t border-white/[0.06]">
+                <Link href="/resources" className="pill-btn pill-btn-secondary text-sm text-center justify-center">
+                  Documentation
+                </Link>
+                <Link href="/contact" className="pill-btn pill-btn-primary text-sm text-center justify-center">
+                  Demander une D\u00e9mo
+                </Link>
+              </div>
             </nav>
           </div>
         )}
       </div>
 
-      {/* Overlay pour fermer les dropdowns */}
-      {activeDropdown && (
-        <div 
+      {/* Click-away overlay */}
+      {activeDropdown && !activeDropdown.startsWith('mobile-') && (
+        <div
           className="fixed inset-0 bg-transparent z-[-1]"
           onClick={closeAllDropdowns}
         />

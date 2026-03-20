@@ -1,17 +1,18 @@
-import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import EHRNationalSection from "@/components/sections/EHRNationalSection";
+import Footer from "@/components/layout/Footer";
+import EHRContent from "./EHRContent";
 
-
+export const metadata = {
+  title: 'EHR National | Synthi-Ehealth',
+  description: 'Dossier de Sant\u00e9 \u00c9lectronique National avec int\u00e9gration FHIR R4/R5, interop\u00e9rabilit\u00e9 native et architecture event-driven.',
+};
 
 export default function EHRNationalPage() {
   return (
     <main className="min-h-screen">
       <Header />
-      <div className="pt-20"> {/* Espacement pour le header fixe */}
-        <EHRNationalSection />
-      </div>
+      <EHRContent />
       <Footer />
     </main>
-  )
+  );
 }
