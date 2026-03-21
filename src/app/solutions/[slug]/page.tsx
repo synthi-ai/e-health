@@ -4,10 +4,10 @@ import Footer from "@/components/layout/Footer";
 import SolutionDetail from "./SolutionDetail";
 
 const solutionData: Record<string, { title: string; description: string }> = {
-  soins: { title: 'Soins', description: 'Gestion compl\u00e8te des soins cliniques' },
-  diagnostic: { title: 'Diagnostic', description: 'Solutions de diagnostic int\u00e9gr\u00e9es' },
-  'sante-publique': { title: 'Sant\u00e9 Publique', description: 'Surveillance et sant\u00e9 publique' },
-  citoyen: { title: 'Citoyen', description: 'Portail citoyen VITALIS' },
+  care: { title: 'Care Delivery', description: 'Complete clinical care management' },
+  diagnostic: { title: 'Diagnostic', description: 'Integrated diagnostic solutions' },
+  'public-health': { title: 'Public Health', description: 'Surveillance and public health' },
+  citizen: { title: 'Citizen Portal', description: 'VITALIS citizen portal' },
 };
 
 export function generateStaticParams() {
@@ -24,12 +24,10 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 }
 
 export default function SolutionPage({ params }: { params: { slug: string } }) {
-  if (!solutionData[params.slug]) {
-    notFound();
-  }
+  if (!solutionData[params.slug]) notFound();
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
       <Header />
       <SolutionDetail slug={params.slug} />
       <Footer />

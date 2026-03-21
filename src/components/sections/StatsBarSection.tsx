@@ -1,19 +1,21 @@
 "use client";
 
-import { Zap, Clock, Shield, Activity } from 'lucide-react';
 import StatsBar from '@/components/ui/StatsBar';
-
-const stats = [
-  { value: '10,000+', label: 'TPS', icon: Zap },
-  { value: '< 100ms', label: 'Latency', icon: Clock },
-  { value: '99.99%', label: 'Uptime', icon: Shield },
-  { value: '500M+', label: 'Events/day', icon: Activity },
-];
+import { useTranslation } from '@/i18n/context';
 
 const StatsBarSection = () => {
+  const { t } = useTranslation();
+
+  const stats = [
+    { value: t('hero.stat1'), label: t('hero.stat1Label') },
+    { value: t('hero.stat2'), label: t('hero.stat2Label') },
+    { value: t('hero.stat3'), label: t('hero.stat3Label') },
+    { value: '500M+', label: 'Events/day' },
+  ];
+
   return (
-    <section className="py-16 lg:py-20 section-gradient">
-      <div className="container mx-auto px-6">
+    <section className="py-16 lg:py-20 bg-white">
+      <div className="max-w-5xl mx-auto px-6">
         <StatsBar stats={stats} />
       </div>
     </section>

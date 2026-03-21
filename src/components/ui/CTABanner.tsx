@@ -1,47 +1,37 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslation } from '@/i18n/context';
 
 interface CTABannerProps {
-  title: string;
+  title?: string;
   titleAccent?: string;
   subtitle?: string;
-  primaryLabel?: string;
-  primaryHref?: string;
-  secondaryLabel?: string;
-  secondaryHref?: string;
 }
 
-const CTABanner = ({
-  title,
-  titleAccent,
-  subtitle,
-  primaryLabel = 'Demander une D\u00e9mo',
-  primaryHref = '/contact',
-  secondaryLabel = 'Documentation Technique',
-  secondaryHref = '/resources',
-}: CTABannerProps) => {
+const CTABanner = ({ title, titleAccent, subtitle }: CTABannerProps) => {
+  const { t } = useTranslation();
+
   return (
-    <section className="py-20 lg:py-28">
-      <div className="container mx-auto px-6">
-        <div className="card-glass p-10 lg:p-16 text-center max-w-4xl mx-auto animate-fade-in-up">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4">
-            {title}{' '}
-            {titleAccent && <span className="text-gradient">{titleAccent}</span>}
-          </h2>
-          {subtitle && (
-            <p className="text-blue-200/60 mb-8 max-w-xl mx-auto text-lg">
-              {subtitle}
-            </p>
-          )}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href={primaryHref} className="pill-btn pill-btn-primary">
-              {primaryLabel}
-            </Link>
-            <Link href={secondaryHref} className="pill-btn pill-btn-secondary">
-              {secondaryLabel}
-            </Link>
-          </div>
+    <section className="bg-[#0b0b0f] py-24">
+      <div className="max-w-4xl mx-auto px-6 text-center">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
+          {title || t('cta.title')}{' '}
+          {titleAccent && <span className="text-[#042aff]">{titleAccent}</span>}
+        </h2>
+        <p className="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">
+          {subtitle || t('cta.subtitle')}
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link href="/contact" className="btn-primary text-base !px-8 !py-3.5 justify-center">
+            {t('cta.btn1')}
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg border border-gray-600 text-white font-semibold hover:bg-white/5 transition-colors"
+          >
+            {t('cta.btn2')}
+          </Link>
         </div>
       </div>
     </section>

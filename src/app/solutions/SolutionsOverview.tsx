@@ -1,106 +1,86 @@
 "use client";
 
 import Link from 'next/link';
-import {
-  Stethoscope,
-  FlaskConical,
-  Activity,
-  Smartphone,
-  ArrowRight,
-} from 'lucide-react';
+import { Stethoscope, FlaskConical, Activity, Smartphone, ArrowRight } from 'lucide-react';
 import SectionHeader from '@/components/ui/SectionHeader';
 import CTABanner from '@/components/ui/CTABanner';
+import { useTranslation } from '@/i18n/context';
 
-const domains = [
-  {
-    icon: Stethoscope,
-    title: 'Soins',
-    slug: 'soins',
-    description: 'Gestion compl\u00e8te des consultations, plans de soins personnalis\u00e9s et circuit urgences. Trois microservices d\u00e9di\u00e9s pour une prise en charge optimale.',
-    services: ['Encounter', 'Care Plan', 'Emergency'],
-  },
-  {
-    icon: FlaskConical,
-    title: 'Diagnostic',
-    slug: 'diagnostic',
-    description: 'Int\u00e9gration native des r\u00e9sultats laboratoire, gestion des prescriptions pharmaceutiques et imagerie m\u00e9dicale num\u00e9rique.',
-    services: ['Laboratory', 'Pharmacy', 'Imaging'],
-  },
-  {
-    icon: Activity,
-    title: 'Sant\u00e9 Publique',
-    slug: 'sante-publique',
-    description: 'Surveillance \u00e9pid\u00e9miologique en temps r\u00e9el, carnet vaccinal num\u00e9rique national et donn\u00e9es anonymis\u00e9es pour la recherche.',
-    services: ['Surveillance', 'Vaccination', 'Research'],
-  },
-  {
-    icon: Smartphone,
-    title: 'Citoyen (VITALIS)',
-    slug: 'citoyen',
-    description: 'Portail patient souverain, t\u00e9l\u00e9consultations s\u00e9curis\u00e9es et suivi sant\u00e9 pr\u00e9ventive avec int\u00e9gration IoT.',
-    services: ['Patient Engagement', 'Telemedicine', 'Wellness'],
-  },
+const icons = [Stethoscope, FlaskConical, Activity, Smartphone];
+const slugs = ['care', 'diagnostic', 'public-health', 'citizen'];
+const images = [
+  'https://images.unsplash.com/photo-1551076805-e1869033e561?w=600&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop',
 ];
 
 const SolutionsOverview = () => {
+  const { t } = useTranslation();
+
+  const domains = t('solutions.domains') as unknown as Array<{
+    name: string;
+    description: string;
+    serviceCount: string;
+  }>;
+
   return (
     <>
-      <section className="pt-32 pb-24 lg:pb-32 section-dark">
-        <div className="container mx-auto px-6">
+      <section className="pt-32 pb-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
           <SectionHeader
-            eyebrow="Solutions"
-            title="Solutions par"
-            titleAccent="Domaine M\u00e9tier"
-            subtitle="Chaque domaine est couvert par des microservices d\u00e9di\u00e9s, ind\u00e9pendamment d\u00e9ployables et scalables via l\u2019architecture SANUS."
+            eyebrow={t('solutions.eyebrow')}
+            title={t('solutions.title')}
+            subtitle={t('solutions.subtitle')}
           />
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {domains.map((domain, index) => (
-              <Link
-                key={domain.slug}
-                href={`/solutions/${domain.slug}`}
-                className="card-glass-hover p-8 group animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="flex items-start gap-5">
-                  <div className="w-14 h-14 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-500/20 transition-colors">
-                    <domain.icon className="w-7 h-7 text-cyan-400" />
+            {domains?.map((domain, index) => {
+              const Icon = icons[index];
+              return (
+                <Link
+                  key={index}
+                  href={`/solutions/${slugs[index]}`}
+                  className="feature-card group animate-fade-in-up"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="aspect-[2/1] overflow-hidden">
+                    <img
+                      src={images[index]}
+                      alt={domain.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                      {domain.title}
-                    </h3>
-                    <p className="text-blue-200/60 text-sm leading-relaxed mb-4">
-                      {domain.description}
-                    </p>
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="text-2xl font-bold text-gradient">{domain.services.length}</span>
-                      <span className="text-sm text-blue-200/40">microservices</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {domain.services.map((service) => (
-                        <span key={service} className="text-xs px-2 py-1 rounded bg-white/[0.04] text-blue-200/50">
-                          {service}
+                  <div className="p-8">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-100 transition-colors">
+                        <Icon className="w-6 h-6 text-[#042aff]" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#042aff] transition-colors">
+                          {domain.name}
+                        </h3>
+                        <p className="text-gray-500 text-sm leading-relaxed mb-4">
+                          {domain.description}
+                        </p>
+                        <div className="flex items-center gap-3 mb-4">
+                          <span className="badge text-xs">{domain.serviceCount}</span>
+                        </div>
+                        <span className="inline-flex items-center gap-1.5 text-sm text-[#042aff] font-medium">
+                          Explore
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                         </span>
-                      ))}
+                      </div>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-sm text-cyan-400 font-medium">
-                      Explorer
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </span>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <CTABanner
-        title="Besoin d\u2019une solution"
-        titleAccent="sur mesure ?"
-        subtitle="Nos experts peuvent adapter chaque domaine \u00e0 vos besoins sp\u00e9cifiques."
-      />
+      <CTABanner />
     </>
   );
 };

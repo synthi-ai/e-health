@@ -1,35 +1,27 @@
 'use client';
 
-import { Shield } from 'lucide-react';
-
-const partners = [
-  'WHO', 'FHIR HL7', 'Hyperledger', 'HL7 International',
-  'Minist\u00e8re Sant\u00e9', 'OMS Afrique', 'SMART on FHIR', 'IHE',
-  'WHO', 'FHIR HL7', 'Hyperledger', 'HL7 International',
-  'Minist\u00e8re Sant\u00e9', 'OMS Afrique', 'SMART on FHIR', 'IHE',
-];
+import { useTranslation } from '@/i18n/context';
 
 const LogoMarquee = () => {
+  const { t } = useTranslation();
+  const logos = ['WHO', 'FHIR', 'HL7', 'Hyperledger', 'IHE', 'SNOMED CT', 'LOINC', 'DICOM'];
+
   return (
-    <section className="py-12 border-y border-white/[0.04] overflow-hidden">
-      <div className="container mx-auto px-6 mb-6">
-        <p className="text-center text-sm text-blue-200/40 uppercase tracking-wider font-medium">
-          Standards & Partenaires de Confiance
+    <section className="py-12 bg-gray-50 border-y border-gray-100">
+      <div className="max-w-7xl mx-auto px-6">
+        <p className="text-center text-sm text-gray-400 mb-8 uppercase tracking-wider font-medium">
+          {t('trustedBy.title')}
         </p>
-      </div>
-      <div className="relative">
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#060b18] to-transparent z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#060b18] to-transparent z-10" />
-        <div className="marquee-track">
-          {partners.map((name, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-2 px-8 py-3 mx-2 rounded-full bg-white/[0.03] border border-white/[0.06] whitespace-nowrap flex-shrink-0"
-            >
-              <Shield className="w-4 h-4 text-cyan-400/60" />
-              <span className="text-sm text-blue-200/50 font-medium">{name}</span>
-            </div>
-          ))}
+        <div className="overflow-hidden">
+          <div className="marquee-track">
+            {[...logos, ...logos].map((logo, i) => (
+              <div key={i} className="flex items-center justify-center mx-10 flex-shrink-0">
+                <div className="px-5 py-2.5 rounded-lg bg-white border border-gray-200 text-gray-500 font-semibold text-sm whitespace-nowrap">
+                  {logo}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,13 +1,11 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
 import { useInView } from 'react-intersection-observer';
-import { LucideIcon } from 'lucide-react';
+import { useEffect, useState, useRef } from 'react';
 
 interface Stat {
   value: string;
   label: string;
-  icon: LucideIcon;
 }
 
 interface StatsBarProps {
@@ -23,10 +21,7 @@ const AnimatedNumber = ({ value, inView }: { value: string; inView: boolean }) =
     hasAnimated.current = true;
 
     const numericMatch = value.match(/^([<>]?\s*)(\d[\d,]*)(.*)/);
-    if (!numericMatch) {
-      setDisplay(value);
-      return;
-    }
+    if (!numericMatch) { setDisplay(value); return; }
 
     const prefix = numericMatch[1];
     const numStr = numericMatch[2].replace(/,/g, '');
@@ -34,7 +29,6 @@ const AnimatedNumber = ({ value, inView }: { value: string; inView: boolean }) =
     const target = parseInt(numStr);
     const duration = 1500;
     const steps = 40;
-    const stepTime = duration / steps;
     let step = 0;
 
     const timer = setInterval(() => {
@@ -42,14 +36,9 @@ const AnimatedNumber = ({ value, inView }: { value: string; inView: boolean }) =
       const progress = step / steps;
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(target * eased);
-      const formatted = current.toLocaleString();
-      setDisplay(`${prefix}${formatted}${suffix}`);
-
-      if (step >= steps) {
-        clearInterval(timer);
-        setDisplay(value);
-      }
-    }, stepTime);
+      setDisplay(`${prefix}${current.toLocaleString()}${suffix}`);
+      if (step >= steps) { clearInterval(timer); setDisplay(value); }
+    }, duration / steps);
 
     return () => clearInterval(timer);
   }, [inView, value]);
@@ -61,22 +50,15 @@ const StatsBar = ({ stats }: StatsBarProps) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.3 });
 
   return (
-    <div ref={ref} className="card-glass p-8 lg:p-10">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
-        {stats.map((stat, index) => (
-          <div
-            key={index}
-            className="stat-card animate-fade-in-up"
-            style={{ animationDelay: `${index * 0.1}s` }}
-          >
-            <stat.icon className="w-7 h-7 text-cyan-400 mx-auto mb-3" />
-            <div className="stat-value">
-              <AnimatedNumber value={stat.value} inView={inView} />
-            </div>
-            <div className="stat-label">{stat.label}</div>
+    <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {stats.map((stat, i) => (
+        <div key={i} className="text-center animate-fade-in-up" style={{ animationDelay: `${i * 0.1}s` }}>
+          <div className="text-3xl md:text-4xl font-bold text-[#042aff] mb-1">
+            <AnimatedNumber value={stat.value} inView={inView} />
           </div>
-        ))}
-      </div>
+          <div className="text-sm text-gray-500">{stat.label}</div>
+        </div>
+      ))}
     </div>
   );
 };

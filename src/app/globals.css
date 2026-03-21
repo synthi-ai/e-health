@@ -1,28 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @layer base {
   :root {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 196 100% 42%;
-    --primary-foreground: 222.2 84% 4.9%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 196 100% 42%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 196 100% 42%;
-    --radius: 0.75rem;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 6%;
+    --primary: 233 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 240 10% 6%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 233 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 233 100% 50%;
+    --radius: 0.5rem;
   }
 }
 
@@ -31,105 +32,163 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    @apply bg-white text-gray-900;
+    font-family: 'Archivo', system-ui, -apple-system, sans-serif;
   }
   html {
     scroll-behavior: smooth;
   }
 }
 
-/* ── Utility Classes (plain CSS — Tailwind v4 does not support @apply with custom classes) ── */
+/* ── Ultralytics-Style Utility Classes ── */
 
+/* Primary blue accent */
+.text-primary-blue {
+  color: #042aff;
+}
+
+.bg-primary-blue {
+  background-color: #042aff;
+}
+
+/* Gradient text */
 .gradient-text {
-  background: linear-gradient(to right, #22d3ee, #60a5fa);
+  background: linear-gradient(135deg, #042aff, #0066ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gradient {
-  background: linear-gradient(to right, #22d3ee, #60a5fa, #67e8f9);
+  background: linear-gradient(135deg, #042aff, #0066ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Cards */
+/* ── Cards ── */
+
 .card-glass {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
 }
 
 .card-glass-hover {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;
-  transition: all 0.3s ease;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
 }
 .card-glass-hover:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: #d1d5db;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Buttons */
+/* Feature card with image */
+.feature-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.feature-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ── Buttons ── */
+
 .btn-primary {
-  background: linear-gradient(to right, #06b6d4, #3b82f6);
+  background: #042aff;
   color: white;
   font-weight: 600;
-  padding: 0.75rem 2rem;
-  border-radius: 0.75rem;
-  transition: all 0.3s ease;
-  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   text-decoration: none;
+  font-size: 0.9375rem;
 }
 .btn-primary:hover {
-  background: linear-gradient(to right, #0891b2, #2563eb);
-  box-shadow: 0 10px 25px rgba(6, 182, 212, 0.2);
+  background: #0022cc;
+  box-shadow: 0 4px 12px rgba(4, 42, 255, 0.3);
 }
 
 .btn-secondary {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e5e7eb;
+  color: #1a1a2e;
   font-weight: 600;
-  padding: 0.75rem 2rem;
-  border-radius: 0.75rem;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(4px);
-  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   text-decoration: none;
+  font-size: 0.9375rem;
+  background: white;
 }
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #f9fafb;
+  border-color: #d1d5db;
 }
 
-/* Typography */
-.eyebrow {
-  font-size: 0.75rem;
+/* Pill buttons */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.5rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  font-size: 0.9375rem;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.pill-btn-primary {
+  background: #042aff;
+  color: white;
+}
+.pill-btn-primary:hover {
+  background: #0022cc;
+  box-shadow: 0 4px 12px rgba(4, 42, 255, 0.3);
+}
+.pill-btn-secondary {
+  border: 1px solid #e5e7eb;
+  color: #1a1a2e;
+  background: white;
+}
+.pill-btn-secondary:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* ── Typography ── */
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #22d3ee;
+  color: #042aff;
 }
 
 .heading-display {
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: white;
+  color: #0b0b0f;
   line-height: 1.1;
 }
 @media (min-width: 768px) {
-  .heading-display { font-size: 3rem; }
+  .heading-display { font-size: 3.25rem; }
 }
 @media (min-width: 1024px) {
-  .heading-display { font-size: 3.75rem; }
+  .heading-display { font-size: 4rem; }
 }
 
 /* Badge */
@@ -139,121 +198,81 @@
   gap: 0.5rem;
   padding: 0.375rem 1rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  background: rgba(6, 182, 212, 0.1);
-  color: #22d3ee;
-  border: 1px solid rgba(6, 182, 212, 0.2);
+  background: #eef2ff;
+  color: #042aff;
+  border: 1px solid #c7d2fe;
 }
 
 /* Divider */
 .divider {
   width: 4rem;
   height: 2px;
-  background: linear-gradient(to right, #06b6d4, #3b82f6);
+  background: #042aff;
   border-radius: 9999px;
 }
 
-/* Section backgrounds */
+/* ── Sections ── */
+
 .section-dark {
-  background: #060b18;
+  background: #0b0b0f;
+  color: white;
 }
 
 .section-muted {
-  background: linear-gradient(180deg, #060b18 0%, #0a1628 50%, #060b18 100%);
+  background: #f9fafb;
 }
 
-/* Code Block (JSON display like Sanity) */
+.section-white {
+  background: #ffffff;
+}
+
+.section-gradient {
+  background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+}
+
+/* ── Code Block ── */
 .code-block {
-  background: rgba(6, 11, 24, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;
+  background: #f6f8fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.625rem;
   padding: 1.5rem;
-  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   overflow-x: auto;
+  font-size: 0.85em;
 }
 
-/* Glow */
-.glow {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
-}
-.glow-hover:hover {
-  box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
-}
-
-/* ── Pill Buttons (Incredible Health-style) ── */
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.875rem 2rem;
-  border-radius: 9999px;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  transition: all 0.3s ease;
-  text-decoration: none;
-}
-.pill-btn-primary {
-  background: linear-gradient(135deg, #06b6d4, #3b82f6);
-  color: white;
-  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.25);
-}
-.pill-btn-primary:hover {
-  background: linear-gradient(135deg, #0891b2, #2563eb);
-  box-shadow: 0 8px 25px rgba(6, 182, 212, 0.35);
-  transform: translateY(-1px);
-}
-.pill-btn-secondary {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(4px);
-}
-.pill-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-1px);
-}
-
-/* ── Stat Card (Datavant-style) ── */
+/* ── Stat Card ── */
 .stat-card {
   text-align: center;
   padding: 1.5rem;
 }
 .stat-card .stat-value {
-  font-size: 2.5rem;
+  font-size: 3rem;
   font-weight: 800;
-  background: linear-gradient(to right, #22d3ee, #60a5fa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #042aff;
   line-height: 1.2;
 }
 .stat-card .stat-label {
   font-size: 0.875rem;
-  color: rgba(147, 197, 253, 0.5);
+  color: #6b7280;
   margin-top: 0.25rem;
 }
 
-/* ── Section Gradient (alternating sections) ── */
-.section-gradient {
-  background: linear-gradient(180deg, rgba(6, 11, 24, 0) 0%, rgba(6, 182, 212, 0.03) 50%, rgba(6, 11, 24, 0) 100%);
-}
-
-/* ── Platform Layer Visualization ── */
+/* ── Platform Layer ── */
 .platform-layer {
   position: relative;
   padding: 1.5rem 2rem;
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-  transition: all 0.3s ease;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  transition: all 0.2s ease;
   cursor: pointer;
 }
 .platform-layer:hover {
-  background: rgba(6, 182, 212, 0.08);
-  border-color: rgba(6, 182, 212, 0.3);
+  background: #eef2ff;
+  border-color: #042aff;
   transform: translateX(4px);
 }
 .platform-layer::before {
@@ -264,31 +283,15 @@
   bottom: 0;
   width: 3px;
   border-radius: 3px 0 0 3px;
-  background: linear-gradient(to bottom, #06b6d4, #3b82f6);
+  background: #042aff;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 .platform-layer:hover::before {
   opacity: 1;
 }
 
-/* ── Feature Card Large ── */
-.feature-card-lg {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 1rem;
-  padding: 2rem;
-  transition: all 0.3s ease;
-}
-.feature-card-lg:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(6, 182, 212, 0.2);
-  transform: translateY(-2px);
-}
-
-/* ── Marquee Animation (Logo Carousel) ── */
+/* ── Marquee Animation ── */
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -302,18 +305,12 @@
   animation-play-state: paused;
 }
 
-/* ── Counter Animation ── */
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 /* ── Animations ── */
 
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -322,16 +319,12 @@
 }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out both;
+  animation: fade-in-up 0.5s ease-out both;
 }
 
 .animate-float {
@@ -345,7 +338,7 @@
 .delay-400 { animation-delay: 0.4s; }
 .delay-500 { animation-delay: 0.5s; }
 
-/* ── Theme tokens for shadcn ── */
+/* ── Theme tokens ── */
 
 @custom-variant dark (&:is(.dark *));
 

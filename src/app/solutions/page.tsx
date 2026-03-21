@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function SolutionsPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
       <Header />
       <SolutionsOverview />
       <Footer />

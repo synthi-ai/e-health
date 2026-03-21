@@ -1,23 +1,28 @@
-'use client';
-
 interface SectionHeaderProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   titleAccent?: string;
   subtitle?: string;
   centered?: boolean;
+  light?: boolean;
 }
 
-const SectionHeader = ({ eyebrow, title, titleAccent, subtitle, centered = true }: SectionHeaderProps) => {
+const SectionHeader = ({ eyebrow, title, titleAccent, subtitle, centered = true, light = false }: SectionHeaderProps) => {
   return (
-    <div className={`${centered ? 'text-center' : ''} mb-16 lg:mb-20 max-w-3xl ${centered ? 'mx-auto' : ''} animate-fade-in-up`}>
-      <p className="eyebrow mb-4">{eyebrow}</p>
-      <h2 className="heading-display mb-6">
+    <div className={`mb-12 ${centered ? 'text-center max-w-3xl mx-auto' : ''}`}>
+      {eyebrow && (
+        <span className={`eyebrow mb-3 inline-block ${light ? 'text-blue-300' : ''}`}>
+          {eyebrow}
+        </span>
+      )}
+      <h2 className={`heading-display mb-4 ${light ? 'text-white' : 'text-gray-900'}`}>
         {title}{' '}
-        {titleAccent && <span className="text-gradient">{titleAccent}</span>}
+        {titleAccent && (
+          <span className={light ? 'text-blue-400' : 'text-[#042aff]'}>{titleAccent}</span>
+        )}
       </h2>
       {subtitle && (
-        <p className="text-lg text-blue-200/70 leading-relaxed">
+        <p className={`text-lg leading-relaxed ${light ? 'text-gray-300' : 'text-gray-500'}`}>
           {subtitle}
         </p>
       )}

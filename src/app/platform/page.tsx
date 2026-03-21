@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function PlatformPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
       <Header />
       <PlatformContent />
       <Footer />
