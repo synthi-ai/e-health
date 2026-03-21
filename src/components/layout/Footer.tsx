@@ -53,22 +53,22 @@ const Footer = () => {
 
   return (
     <footer>
-      {/* Main footer — white background */}
-      <div className="bg-white border-t border-[#e5e7eb]">
+      {/* Main footer — dark background (Ultralytics style) */}
+      <div className="bg-[#111827]">
         <div className="max-w-7xl mx-auto px-6 pt-16 pb-12">
           <div className="grid lg:grid-cols-6 gap-12">
             {/* Brand + newsletter */}
             <div className="lg:col-span-2">
-              <Link href="/" className="text-xl font-bold text-[#0f172a] inline-block mb-3">
+              <Link href="/" className="text-xl font-bold text-white inline-block mb-3">
                 <span className="text-[#042aff]">Synthi</span>-Ehealth
               </Link>
-              <p className="text-[#6b7280] text-[14px] leading-relaxed mb-6">
+              <p className="text-[#94a3b8] text-[14px] leading-relaxed mb-6">
                 {t('footer.description')}
               </p>
 
               {/* Newsletter */}
               <div className="mb-6">
-                <h4 className="text-[13px] font-semibold text-[#0f172a] mb-3 uppercase tracking-wider">
+                <h4 className="text-[13px] font-semibold text-[#042aff] mb-3 uppercase tracking-wider">
                   {t('footer.stayInformed')}
                 </h4>
                 <form onSubmit={(e) => { e.preventDefault(); setNewsletter(''); }} className="flex gap-2">
@@ -77,7 +77,7 @@ const Footer = () => {
                     value={newsletter}
                     onChange={(e) => setNewsletter(e.target.value)}
                     placeholder={t('newsletter.placeholder')}
-                    className="flex-1 px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-lg text-[#0f172a] placeholder-[#9ca3af] text-[14px] focus:outline-none focus:border-[#042aff] focus:ring-1 focus:ring-[#042aff] transition-colors"
+                    className="flex-1 px-4 py-2.5 bg-[#1e293b] border border-[#334155] rounded-lg text-white placeholder-[#64748b] text-[14px] focus:outline-none focus:border-[#042aff] focus:ring-1 focus:ring-[#042aff] transition-colors"
                   />
                   <button
                     type="submit"
@@ -98,10 +98,10 @@ const Footer = () => {
                   <a
                     key={s.label}
                     href="#"
-                    className="w-9 h-9 rounded-lg bg-white border border-[#e5e7eb] flex items-center justify-center hover:border-[#042aff] hover:bg-[#eef2ff] transition-colors group"
+                    className="w-9 h-9 rounded-lg bg-[#1e293b] border border-[#334155] flex items-center justify-center hover:border-[#042aff] hover:bg-[#042aff]/10 transition-colors group"
                     aria-label={s.label}
                   >
-                    <svg className="w-4 h-4 text-[#6b7280] group-hover:text-[#042aff] transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-[#94a3b8] group-hover:text-[#042aff] transition-colors" fill="currentColor" viewBox="0 0 24 24">
                       <path d={s.path} />
                     </svg>
                   </a>
@@ -112,13 +112,13 @@ const Footer = () => {
             {/* Columns */}
             {columns.map((col) => (
               <div key={col.title}>
-                <h4 className="text-[13px] font-semibold text-[#0f172a] mb-4 uppercase tracking-wider">
+                <h4 className="text-[13px] font-semibold text-[#042aff] mb-4 uppercase tracking-wider">
                   {col.title}
                 </h4>
                 <ul className="space-y-2.5">
                   {col.links.map((link) => (
                     <li key={link.name}>
-                      <Link href={link.href} className="text-[14px] text-[#6b7280] hover:text-[#042aff] transition-colors">
+                      <Link href={link.href} className="text-[14px] text-[#94a3b8] hover:text-white transition-colors">
                         {link.name}
                       </Link>
                     </li>
@@ -130,17 +130,17 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom bar — dark background (Ultralytics style) */}
-      <div className="bg-[#0f172a]">
+      {/* Bottom bar */}
+      <div className="bg-[#0d1117]">
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-[#94a3b8] text-[13px]">
+          <p className="text-[#64748b] text-[13px]">
             &copy; {t('footer.copyright')}
           </p>
           <div className="flex items-center gap-6">
-            <Link href="#" className="text-[#94a3b8] hover:text-white text-[13px] transition-colors">
+            <Link href="#" className="text-[#64748b] hover:text-white text-[13px] transition-colors">
               Terms of Service
             </Link>
-            <Link href="#" className="text-[#94a3b8] hover:text-white text-[13px] transition-colors">
+            <Link href="#" className="text-[#64748b] hover:text-white text-[13px] transition-colors">
               Privacy Policy
             </Link>
             <div className="flex items-center gap-1.5 text-[#4ade80]">
