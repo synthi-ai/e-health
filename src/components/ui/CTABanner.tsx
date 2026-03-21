@@ -13,7 +13,7 @@ const CTABanner = ({ title, titleAccent, subtitle }: CTABannerProps) => {
   const { t } = useTranslation();
 
   return (
-    <section className="bg-[#0b0b0f] py-24">
+    <section className="bg-[#0f172a] py-24">
       <div className="max-w-4xl mx-auto px-6 text-center">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
           {title || t('cta.title')}{' '}
@@ -28,7 +28,7 @@ const CTABanner = ({ title, titleAccent, subtitle }: CTABannerProps) => {
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg border border-gray-600 text-white font-semibold hover:bg-white/5 transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-[#334155] text-white font-semibold hover:bg-white/5 transition-colors"
           >
             {t('cta.btn2')}
           </Link>

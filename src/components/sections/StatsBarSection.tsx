@@ -7,10 +7,10 @@ const StatsBarSection = () => {
   const { t } = useTranslation();
 
   const stats = [
-    { value: t('hero.stat1'), label: t('hero.stat1Label') },
-    { value: t('hero.stat2'), label: t('hero.stat2Label') },
-    { value: t('hero.stat3'), label: t('hero.stat3Label') },
-    { value: '500M+', label: 'Events/day' },
+    { value: t('stats.tps'), label: t('stats.tpsLabel') },
+    { value: t('stats.uptime'), label: t('stats.uptimeLabel') },
+    { value: t('stats.latency'), label: t('stats.latencyLabel') },
+    { value: t('stats.events'), label: t('stats.eventsLabel') },
   ];
 
   return (
