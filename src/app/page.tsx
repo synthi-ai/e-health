@@ -1,24 +1,29 @@
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import EHRNationalSection from "@/components/sections/EHRNationalSection";
 import HeroSection from "@/components/sections/HeroSection";
-import MissionSection from "@/components/sections/MissionSection";
-import SolutionsSection from "@/components/sections/SolutionsSection";
-import TechnologySection from "@/components/sections/TechnologySection";
-
-
+import LogoMarquee from "@/components/ui/LogoMarquee";
+import ArchitectureSection from "@/components/sections/ArchitectureSection";
+import SolutionsGridSection from "@/components/sections/SolutionsGridSection";
+import BenefitsSection from "@/components/sections/BenefitsSection";
+import StatsBarSection from "@/components/sections/StatsBarSection";
+import WhoWeServePreview from "@/components/sections/WhoWeServePreview";
+import ComparisonSection from "@/components/sections/ComparisonSection";
+import FAQSection from "@/components/sections/FAQSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
       <Header />
       <HeroSection />
-      <MissionSection />
-      <EHRNationalSection />
-      <TechnologySection />
-      <SolutionsSection />
-     {/*} <CTASection />*/}
+      <LogoMarquee />
+      <SolutionsGridSection />
+      <BenefitsSection />
+      <StatsBarSection />
+      <ArchitectureSection />
+      <WhoWeServePreview />
+      <ComparisonSection />
+      <FAQSection />
       <Footer />
     </main>
-  )
+  );
 }
