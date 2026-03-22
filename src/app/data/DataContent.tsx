@@ -18,7 +18,6 @@ import {
   X,
 } from 'lucide-react';
 import { useTranslation } from '@/i18n/context';
-import CTABanner from '@/components/ui/CTABanner';
 
 const layerIcons = [Database, Radio, Globe, BarChart3, ShieldCheck, Smartphone];
 const layerColors = ['#042aff', '#7c3aed', '#0891b2', '#059669', '#dc2626', '#f59e0b'];
@@ -39,8 +38,13 @@ const DataContent = () => {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative bg-white pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="relative min-h-[800px] flex items-center overflow-hidden bg-white">
+        <div className="absolute inset-0">
+          <video autoPlay muted loop playsInline className="w-full h-full object-cover">
+            <source src="https://www.datavant.com/wp-content/uploads/2025/12/Datavant-circles-animation-white-transcode.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-20 w-full">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="animate-fade-in-up">
               <div className="badge mb-6">{t('data.hero.badge')}</div>
@@ -262,11 +266,6 @@ const DataContent = () => {
         </div>
       </section>
 
-      {/* ── CTA Banner ── */}
-      <CTABanner
-        title={t('data.cta.title') as string}
-        subtitle={t('data.cta.subtitle') as string}
-      />
     </>
   );
 };

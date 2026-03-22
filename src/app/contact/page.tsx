@@ -1,10 +1,22 @@
+import type { Metadata } from 'next';
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ContactContent from "./ContactContent";
 
-export const metadata = {
-  title: 'Contact | Synthi-Ehealth',
-  description: 'Contactez notre \u00e9quipe pour une d\u00e9monstration ou pour discuter de votre projet de sant\u00e9 digitale.',
+export const metadata: Metadata = {
+  title: 'Contact — Get in Touch',
+  description: 'Contact our team for a demo or to discuss your digital health project. We help governments and healthcare organizations deploy sovereign health infrastructure.',
+  keywords: 'contact, NHDB, demo, digital health, consultation, request demo',
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    title: 'Contact — Get in Touch',
+    description: 'Contact our team for a demo or to discuss your digital health project.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact — Get in Touch',
+    description: 'Contact our team for a demo or to discuss your digital health project.',
+  },
 };
 
 export default function ContactPage() {

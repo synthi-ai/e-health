@@ -398,7 +398,7 @@ const fr = {
       phoneValue: '+237 651869182',
       phoneDetail: 'Lun-Ven, 8h-18h',
       email: 'Email',
-      emailValue: 'info@synthi-ehealth.com',
+      emailValue: 'info@NHDB.com',
       emailDetail: 'R\u00e9ponse sous 24h',
       coverage: 'Couverture',
       coverageValue: 'Afrique & International',

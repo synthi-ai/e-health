@@ -2,7 +2,6 @@
 
 import { Server, Link2, Database, Check, X } from 'lucide-react';
 import SectionHeader from '@/components/ui/SectionHeader';
-import CTABanner from '@/components/ui/CTABanner';
 import { useTranslation } from '@/i18n/context';
 
 const fhirFeatures = [
@@ -24,8 +23,13 @@ const EHRContent = () => {
 
   return (
     <>
-      <section className="pt-32 pb-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="relative min-h-[800px] flex items-center overflow-hidden bg-white">
+        <div className="absolute inset-0">
+          <video autoPlay muted loop playsInline className="w-full h-full object-cover">
+            <source src="https://www.datavant.com/wp-content/uploads/2025/12/Datavant-circles-animation-white-transcode.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
           <SectionHeader
             eyebrow={t('ehr.eyebrow')}
             title={t('ehr.title')}
@@ -93,8 +97,6 @@ const EHRContent = () => {
           </div>
         </div>
       </section>
-
-      <CTABanner />
     </>
   );
 };

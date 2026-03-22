@@ -9,7 +9,6 @@ import {
   Check, ArrowLeft, LucideIcon,
 } from 'lucide-react';
 import SectionHeader from '@/components/ui/SectionHeader';
-import CTABanner from '@/components/ui/CTABanner';
 
 interface Service {
   icon: LucideIcon;
@@ -84,8 +83,13 @@ const SolutionDetail = ({ slug }: { slug: string }) => {
 
   return (
     <>
-      <section className="pt-32 pb-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="relative min-h-[800px] flex items-center overflow-hidden bg-white">
+        <div className="absolute inset-0">
+          <video autoPlay muted loop playsInline className="w-full h-full object-cover">
+            <source src="https://www.datavant.com/wp-content/uploads/2025/12/Datavant-circles-animation-white-transcode.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-16 w-full">
           <Link href="/solutions" className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-[#042aff] transition-colors mb-8">
             <ArrowLeft className="w-4 h-4" />
             All solutions
@@ -136,8 +140,6 @@ const SolutionDetail = ({ slug }: { slug: string }) => {
           </div>
         </div>
       </section>
-
-      <CTABanner />
     </>
   );
 };

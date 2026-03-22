@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { Stethoscope, FlaskConical, Activity, Smartphone, ArrowRight } from 'lucide-react';
 import SectionHeader from '@/components/ui/SectionHeader';
-import CTABanner from '@/components/ui/CTABanner';
 import { useTranslation } from '@/i18n/context';
 
 const icons = [Stethoscope, FlaskConical, Activity, Smartphone];
@@ -26,15 +25,24 @@ const SolutionsOverview = () => {
 
   return (
     <>
-      <section className="pt-32 pb-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="relative min-h-[800px] flex items-center overflow-hidden bg-white">
+        <div className="absolute inset-0">
+          <video autoPlay muted loop playsInline className="w-full h-full object-cover">
+            <source src="https://www.datavant.com/wp-content/uploads/2025/12/Datavant-circles-animation-white-transcode.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
           <SectionHeader
             eyebrow={t('solutions.eyebrow')}
             title={t('solutions.title')}
             subtitle={t('solutions.subtitle')}
           />
+        </div>
+      </section>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <section className="py-24 bg-white">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-8">
             {domains?.map((domain, index) => {
               const Icon = icons[index];
               return (
@@ -79,8 +87,6 @@ const SolutionsOverview = () => {
           </div>
         </div>
       </section>
-
-      <CTABanner />
     </>
   );
 };

@@ -9,8 +9,6 @@ import StatsBarSection from "@/components/sections/StatsBarSection";
 import WhoWeServePreview from "@/components/sections/WhoWeServePreview";
 import ComparisonSection from "@/components/sections/ComparisonSection";
 import FAQSection from "@/components/sections/FAQSection";
-import CTABanner from "@/components/ui/CTABanner";
-import NewsletterSection from "@/components/sections/NewsletterSection";
 
 export default function Home() {
   return (
@@ -25,8 +23,6 @@ export default function Home() {
       <WhoWeServePreview />
       <ComparisonSection />
       <FAQSection />
-      <CTABanner />
-      <NewsletterSection />
       <Footer />
     </main>
   );
