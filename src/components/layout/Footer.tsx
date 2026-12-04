@@ -56,9 +56,16 @@ export function Footer() {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, paddingTop: 24, borderTop: '1px solid var(--ln)', fontSize: 13, color: 'var(--mu)' }}>
           <span>{t.foot.copy}</span>
-          <div style={{ display: 'flex', gap: 20 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
             <Link href="/data" onClick={go('data')}>{t.foot.privacy}</Link>
             <Link href="/about" onClick={go('about')}>{t.foot.legal}</Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('nhdb-open-consent'))}
+              style={{ all: 'unset', cursor: 'pointer', color: 'var(--mu)' }}
+            >
+              {fr ? 'Gérer les cookies' : 'Manage cookies'}
+            </button>
           </div>
         </div>
       </div>

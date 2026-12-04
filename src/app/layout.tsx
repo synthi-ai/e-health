@@ -4,6 +4,7 @@ import { DesignProvider } from '@/components/design/DesignProvider'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { NextCTA } from '@/components/layout/NextCTA'
+import { CookieConsent } from '@/components/consent/CookieConsent'
 import { SITE_URL, SITE_NAME, PUBLISHER } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -109,6 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <NextCTA />
           <Footer />
+          <CookieConsent />
         </DesignProvider>
       </body>
     </html>
