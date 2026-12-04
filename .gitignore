@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design reference exports (source material, not app code)
+/Ehealth Design (1)/
+/Ehealth Design (1).zip
